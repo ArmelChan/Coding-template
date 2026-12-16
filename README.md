@@ -21,6 +21,7 @@ This repository now contains a polished, reusable **system instruction** for an 
 - The header switch changes only the text the page displays. Form values, the current mode, generated prompts (their English scaffolding included), API requests and saved evaluation data are not affected.
 - The choice is remembered in `localStorage` (`ui.lang`). On a first visit, a Chinese browser language opens in 繁體中文（香港）; any other opens in English.
 - All interface strings live in the `I18N` object in `index.html`. Elements carry `data-i18n`, `data-i18n-html` (our own strings only), `data-i18n-ph` (placeholder) or `data-i18n-aria` (aria-label).
+- The home page has a **Further reading** card citing Felix Rieseberg (engineering manager at Anthropic): his tutorial [“How to be more ambitious: A tutorial for humans with models”](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/) (13 Oct 2026) and his [X post of 9 Nov 2026](https://x.com/felixrieseberg/status/2119927483994907024). The tips are paraphrased; his “deeper version” prompt and the X sentence are quoted verbatim.
 - The home page links to the beginner's guide in the current language (`docs/quick-start.*.html`, as published by GitHub Pages), both from the first screen and from the quick start.
 - The home page has a 3-step quick start with the same made-up sales example as `docs/quick-start.*.md`. **Fill in the example for me** writes the example in the language being viewed, and only when clicked.
 
@@ -41,7 +42,7 @@ Prompting 101 mode follows the 10-part structure from Anthropic's *Prompting 101
 
 **Reasoning display** (section 8):
 - **Built-in thinking (answer only)**, the default: the prompt is unchanged.
-- **Multi-step chain of thought**: the USER MESSAGE also asks for written, checkable working for each analysis step (`<step_1>`, `<step_2>`, …), then a `<check>` self-check, then the final `<answer>`. If no steps are typed, three default stages are used, and **Response Opening** applies inside `<answer>`.
+- **Multi-step chain of thought**: the USER MESSAGE also asks for written, checkable working for each analysis step (`<step_1>`, `<step_2>`, …), then a `<check>` self-check, then an `<outside_check>` (one check that does not depend on the model: a figure to recalculate, a source to compare, a test to run), then the final `<answer>`. If no steps are typed, three default stages are used, and **Response Opening** applies inside `<answer>`.
 - This is written working. It never asks for Claude's private reasoning, which current models keep internal.
 
 **Task Nature** switch adds the matching behaviour block automatically:

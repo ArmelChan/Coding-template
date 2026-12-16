@@ -700,6 +700,32 @@
       }
     }
 
+    .tips {
+      margin-bottom: 1.25rem;
+    }
+
+    .tips-list {
+      margin: 0.75rem 0;
+      padding-left: 1.2rem;
+      display: grid;
+      gap: 0.45rem;
+      font-size: var(--text-sm);
+    }
+
+    .tips-quote {
+      margin: 0.6rem 0;
+      padding: 0.75rem 0.9rem;
+      border-left: 3px solid var(--color-primary);
+      background: var(--color-surface-2);
+      border-radius: var(--radius-md);
+      font-size: var(--text-sm);
+      overflow-wrap: anywhere;
+    }
+
+    .tips-sources a {
+      overflow-wrap: anywhere;
+    }
+
     .qs-guide {
       font-size: var(--text-sm);
     }
@@ -1237,6 +1263,24 @@
       <p class="qs-guide"><span data-i18n="qs.guideLead">Prefer a written walkthrough?</span> <a id="qsGuideLink" href="docs/quick-start.en.html" data-i18n="qs.guideLink" data-i18n-href="guide.href">Open the beginner's guide</a></p>
     </section>
 
+    <section class="card panel tips" id="tips" aria-labelledby="tipsTitle">
+      <h2 id="tipsTitle" data-i18n="tips.title">Further reading: tips from Anthropic's Felix Rieseberg</h2>
+      <p class="panel-copy" data-i18n="tips.intro">Felix Rieseberg is an engineering manager at Anthropic who has led engineering for Claude.ai, Cowork and Claude Code Desktop. His tutorial of 13 October 2026 suggests habits this tool can help with:</p>
+      <ul class="tips-list">
+        <li data-i18n-html="tips.t1"><strong>Aim at the goal beyond the task.</strong> Ask yourself what you want to happen next, not just the next step, and say it. Here: in Task Context and Immediate Task / Request.</li>
+        <li data-i18n-html="tips.t2"><strong>Ask for an expert's methods, not an expert's voice.</strong> Asking a model to act like a professional often changes its vocabulary, not its methods. Name the tools and techniques the best people in the field would use.</li>
+        <li data-i18n-html="tips.t3"><strong>Use an outside judge.</strong> Don't ask the model to judge its own work; he urges insisting on outside validation. Here: the expected results in Evaluation Lab, and the outside check in Multi-step chain of thought.</li>
+      </ul>
+      <details class="qs-peek">
+        <summary data-i18n="tips.promptSummary">His “deeper version” prompt, in his original words</summary>
+        <blockquote class="tips-quote" lang="en" id="tipsPrompt">I want a deeper version of this task, not a bigger one. Before rewriting it: (1) say what a top professional in this field would do here that I&#39;m not asking for; (2) name the rawest material they would start from instead of what has already been digested for me; (3) name the specific methods and tools they would use; (4) say what, other than you or me, would show the result is right. Then rewrite my prompt to ask for exactly that.</blockquote>
+        <p class="hint" data-i18n="tips.promptNote">Paste it into an AI chat together with your prompt. It asks the AI to work out what a top professional would do, then rewrite your prompt to ask for that.</p>
+        <button class="mini-btn" id="tipsCopyBtn" type="button" data-i18n="btn.copy">Copy</button>
+      </details>
+      <p class="hint" data-i18n="tips.nov">On 9 November 2026 he also wrote on X: “I'm slowly discovering that the age of prompt engineering is basically over.”</p>
+      <p class="hint tips-sources" data-i18n-html="tips.sources">Sources: <a href="https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/" target="_blank" rel="noopener">“How to be more ambitious: A tutorial for humans with models”</a> (felixrieseberg.com, 13 Oct 2026) · <a href="https://x.com/felixrieseberg/status/2119927483994907024" target="_blank" rel="noopener">X post</a> (9 Nov 2026). The tips above are this site's paraphrase; see the originals for exact wording. This is an independent project, not endorsed by Anthropic.</p>
+    </section>
+
     <section class="layout">
       <article class="card panel">
         <div class="panel-head">
@@ -1335,7 +1379,7 @@
             <div class="field">
               <label for="p101TaskContext"><span class="section-num">1</span><span data-i18n="f.taskContext">Task Context</span></label>
               <textarea id="p101TaskContext" placeholder="Who Claude is in this task and what job it is doing, e.g. You are reviewing weekly promoter sales reports for a retail team." data-i18n-ph="ph.taskContext"></textarea>
-              <span class="hint" data-i18n="hint.taskContext">System prompt. Be concrete about the situation, not just a job title.</span>
+              <span class="hint" data-i18n="hint.taskContext">System prompt. Be concrete about the situation, not just a job title. Instead of “act like an expert”, name the methods or tools an expert would use.</span>
             </div>
 
             <div class="field">
@@ -1411,7 +1455,7 @@
                 <option value="builtin" data-i18n="opt.reasonBuiltin">Built-in thinking (answer only)</option>
                 <option value="staged" data-i18n="opt.reasonStaged">Multi-step chain of thought</option>
               </select>
-              <span class="hint" data-i18n="hint.reasoning">Built-in: Claude thinks before answering and you see only the answer. Multi-step: the prompt also asks for written working for each step above, a self-check, then the answer, so you can follow how it got there. Replies get longer. This is written working, not Claude's private reasoning.</span>
+              <span class="hint" data-i18n="hint.reasoning">Built-in: Claude thinks before answering and you see only the answer. Multi-step: the prompt also asks for written working for each step above, a self-check, an outside check you can run yourself, then the answer, so you can follow how it got there. Replies get longer. This is written working, not Claude's private reasoning.</span>
             </div>
 
             <div class="field">
@@ -1718,7 +1762,7 @@ Click “Generate Prompt” to build your system prompt.
         "opt.generative": "Generative — infer, but label assumptions",
         "f.taskContext": "Task Context",
         "ph.taskContext": "Who Claude is in this task and what job it is doing, e.g. You are reviewing weekly promoter sales reports for a retail team.",
-        "hint.taskContext": "System prompt. Be concrete about the situation, not just a job title.",
+        "hint.taskContext": "System prompt. Be concrete about the situation, not just a job title. Instead of “act like an expert”, name the methods or tools an expert would use.",
         "f.tone": "Tone Context",
         "ph.tone": "e.g. Stay factual and confident. Only state what the materials support.",
         "f.docTag": "Background XML Tag",
@@ -1746,6 +1790,15 @@ Click “Generate Prompt” to build your system prompt.
         "f.steps": "Analysis Order",
         "ph.steps": "One step per line, in the order Claude should examine the inputs before concluding.",
         "hint.steps": "Sets the order of work. Current Claude models already think before answering, so this does not ask for a reasoning dump.",
+        "tips.title": "Further reading: tips from Anthropic's Felix Rieseberg",
+        "tips.intro": "Felix Rieseberg is an engineering manager at Anthropic who has led engineering for Claude.ai, Cowork and Claude Code Desktop. His tutorial of 13 October 2026 suggests habits this tool can help with:",
+        "tips.t1": "<strong>Aim at the goal beyond the task.</strong> Ask yourself what you want to happen next, not just the next step, and say it. Here: in Task Context and Immediate Task / Request.",
+        "tips.t2": "<strong>Ask for an expert's methods, not an expert's voice.</strong> Asking a model to act like a professional often changes its vocabulary, not its methods. Name the tools and techniques the best people in the field would use.",
+        "tips.t3": "<strong>Use an outside judge.</strong> Don't ask the model to judge its own work; he urges insisting on outside validation. Here: the expected results in Evaluation Lab, and the outside check in Multi-step chain of thought.",
+        "tips.promptSummary": "His “deeper version” prompt, in his original words",
+        "tips.promptNote": "Paste it into an AI chat together with your prompt. It asks the AI to work out what a top professional would do, then rewrite your prompt to ask for that.",
+        "tips.nov": "On 9 November 2026 he also wrote on X: “I'm slowly discovering that the age of prompt engineering is basically over.”",
+        "tips.sources": "Sources: <a href=\"https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/\" target=\"_blank\" rel=\"noopener\">“How to be more ambitious: A tutorial for humans with models”</a> (felixrieseberg.com, 13 Oct 2026) · <a href=\"https://x.com/felixrieseberg/status/2119927483994907024\" target=\"_blank\" rel=\"noopener\">X post</a> (9 Nov 2026). The tips above are this site's paraphrase; see the originals for exact wording. This is an independent project, not endorsed by Anthropic.",
         "hero.guide": "Read the beginner's guide",
         "guide.href": "docs/quick-start.en.html",
         "qs.guideLead": "Prefer a written walkthrough?",
@@ -1753,7 +1806,7 @@ Click “Generate Prompt” to build your system prompt.
         "f.reasoning": "Reasoning display",
         "opt.reasonBuiltin": "Built-in thinking (answer only)",
         "opt.reasonStaged": "Multi-step chain of thought",
-        "hint.reasoning": "Built-in: Claude thinks before answering and you see only the answer. Multi-step: the prompt also asks for written working for each step above, a self-check, then the answer, so you can follow how it got there. Replies get longer. This is written working, not Claude's private reasoning.",
+        "hint.reasoning": "Built-in: Claude thinks before answering and you see only the answer. Multi-step: the prompt also asks for written working for each step above, a self-check, an outside check you can run yourself, then the answer, so you can follow how it got there. Replies get longer. This is written working, not Claude's private reasoning.",
         "f.output": "Output Formatting",
         "ph.output": "Exact structure of the answer, e.g. XML tags or a JSON shape your code will parse.",
         "f.opening": "Response Opening",
@@ -2008,7 +2061,7 @@ Click “Generate Prompt” to build your system prompt.
         "opt.generative": "創作型：可以推斷，但要列明假設",
         "f.taskContext": "任務背景",
         "ph.taskContext": "Claude 在這項任務的角色和工作，例如：你正為零售團隊審核每週推廣員銷售報告。",
-        "hint.taskContext": "放在 SYSTEM PROMPT（整體規則）。寫清楚具體情況，不要只寫職銜。",
+        "hint.taskContext": "放在 SYSTEM PROMPT（整體規則）。寫清楚具體情況，不要只寫職銜；與其叫 AI「扮專家」，不如寫明專家會用的方法或工具。",
         "f.tone": "語氣",
         "ph.tone": "例如：保持客觀、有把握；只講資料支持的內容。",
         "f.docTag": "背景資料標籤（XML）",
@@ -2036,6 +2089,15 @@ Click “Generate Prompt” to build your system prompt.
         "f.steps": "分析次序",
         "ph.steps": "每行一個步驟，即 Claude 下結論前檢查資料的次序。",
         "hint.steps": "設定工作次序。現時的 Claude 模型本身會先思考再回答，所以這裡不會要求它列出推理過程。",
+        "tips.title": "延伸閱讀：Anthropic 工程經理 Felix Rieseberg 的建議",
+        "tips.intro": "Felix Rieseberg 是 Anthropic 的工程經理，曾帶領 Claude.ai、Cowork 和 Claude Code Desktop 的工程工作。他在 2026 年 10 月 13 日發表的教學文章中，提出了幾個這個工具能幫你實踐的習慣：",
+        "tips.t1": "<strong>瞄準任務背後的目標。</strong>想清楚之後想發生甚麼，而不只是下一步，並把它寫出來。在這裡：寫進「任務背景」和「今次的要求」。",
+        "tips.t2": "<strong>要專家的方法，不要專家的口吻。</strong>叫模型「扮專家」，往往只改了用詞，方法沒有變。應寫明該行業頂尖人士會用的工具和方法。",
+        "tips.t3": "<strong>用外部標準評分。</strong>不要叫模型評自己的作品，他建議堅持用模型以外的方法驗證。在這裡：評測區的「預期結果」，以及「多重 chain-of-thought」的外部檢查。",
+        "tips.promptSummary": "他的「deeper version」提示詞（英文原文）",
+        "tips.promptNote": "把它連同你的提示詞一併貼到 AI 聊天工具。大意是：先說明頂尖專業人士會怎樣做、會從哪些最原始的資料入手、用哪些方法和工具，以及有甚麼（你和 AI 以外的）可以證明結果正確，然後按這些重寫你的提示詞。",
+        "tips.nov": "他亦在 2026 年 11 月 9 日於 X 寫道：“I'm slowly discovering that the age of prompt engineering is basically over.”（大意：他漸漸發現「提示詞工程的年代基本上已經過去」。）",
+        "tips.sources": "資料來源：<a href=\"https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/\" target=\"_blank\" rel=\"noopener\">〈How to be more ambitious: A tutorial for humans with models〉</a>（felixrieseberg.com，2026 年 10 月 13 日）· <a href=\"https://x.com/felixrieseberg/status/2119927483994907024\" target=\"_blank\" rel=\"noopener\">X 帖文</a>（2026 年 11 月 9 日）。以上建議為本站意譯，確實字眼以原文為準。本站是獨立項目，並非由 Anthropic 認可。",
         "hero.guide": "閱讀新手指引",
         "guide.href": "docs/quick-start.zh-HK.html",
         "qs.guideLead": "想看文字版的詳細說明？",
@@ -2043,7 +2105,7 @@ Click “Generate Prompt” to build your system prompt.
         "f.reasoning": "思考呈現方式",
         "opt.reasonBuiltin": "內建思考（只顯示答案）",
         "opt.reasonStaged": "多重 chain-of-thought",
-        "hint.reasoning": "內建：Claude 會先思考再回答，你只會看到答案。多重：提示詞會另外要求按上面每個步驟寫出工作過程，再做一次自我檢查，最後才給答案，方便你逐層核對。回答會較長。這是寫出來的工作步驟，不是 Claude 內部的思考內容。",
+        "hint.reasoning": "內建：Claude 會先思考再回答，你只會看到答案。多重：提示詞會另外要求按上面每個步驟寫出工作過程，再做自我檢查，並提出一個你可以自己做的外部檢查，最後才給答案，方便你逐層核對。回答會較長。這是寫出來的工作步驟，不是 Claude 內部的思考內容。",
         "f.output": "輸出格式",
         "ph.output": "答案的確實結構，例如三點摘要、XML 標籤，或程式會讀取的 JSON 格式。",
         "f.opening": "回答開頭",
@@ -2436,6 +2498,7 @@ Click “Generate Prompt” to build your system prompt.
 Write each step above as its own block, in order: <step_1>…</step_1>, <step_2>…</step_2>, and so on.
 Keep each block short and checkable: the facts used, any calculation, and what that step concludes.
 Then add <check>…</check>: re-check every conclusion against the rules and the materials, and correct anything that does not hold.
+Then add <outside_check>…</outside_check>: name one check that does not depend on you, such as a figure to recalculate, a source to compare against or a test to run, that would show the answer is right.
 Finish with <answer>…</answer> containing only the final answer${hasOutputFormat ? ", in the output format below" : ""}.`;
     }
 
@@ -3742,6 +3805,18 @@ function loadSample() {
     $("qsModeBtn").addEventListener("click", qsChooseMode);
     $("qsFillBtn").addEventListener("click", qsFillExample);
     $("qsGenerateBtn").addEventListener("click", qsGenerate);
+    $("tipsCopyBtn").addEventListener("click", async (event) => {
+      const button = event.currentTarget;
+      try {
+        await navigator.clipboard.writeText($("tipsPrompt").textContent.trim());
+        button.textContent = t("btn.copied");
+      } catch (error) {
+        button.textContent = t("out.copyFailed");
+      }
+      setTimeout(() => {
+        button.textContent = t("btn.copy");
+      }, 1500);
+    });
     setLanguage(uiLang, false);
 
     syncFallbackAvailability();
