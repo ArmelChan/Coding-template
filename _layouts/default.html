@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+{%- assign zh = false -%}
+{%- if page.path contains "zh-HK" -%}{%- assign zh = true -%}{%- endif -%}
+<html lang="{% if zh %}zh-Hant-HK{% else %}en{% endif %}" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    // Same theme as the generator page: saved in localStorage (ui.theme) and applied before paint.
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("ui.theme"); } catch (error) { /* storage blocked */ }
+      if (theme !== "dark" && theme !== "light") {
+        theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{% if zh %}AI 提示詞產生器{% else %}AI Prompt Generator{% endif %}</title>
+  <style>
+    :root,
+    [data-theme="light"] {
+      --bg: #eef3f7;
+      --surface: #f8fbfd;
+      --surface-2: #ffffff;
+      --border: #b9cad7;
+      --divider: #d3dee7;
+      --text: #0f1c27;
+      --muted: #4d6170;
+      --primary: #00739e;
+      --primary-highlight: #d4ecf5;
+      --accent: #b0186f;
+      --grid-line: rgba(0, 115, 158, 0.09);
+      --glow-a: rgba(0, 115, 158, 0.10);
+      --glow-b: rgba(176, 24, 111, 0.07);
+      --code-bg: #e3ebf1;
+    }
+
+    [data-theme="dark"] {
+      --bg: #060a12;
+      --surface: #0b1220;
+      --surface-2: #0e1728;
+      --border: #1d3350;
+      --divider: #172840;
+      --text: #d8e8f5;
+      --muted: #8aa4ba;
+      --primary: #22d3ee;
+      --primary-highlight: rgba(34, 211, 238, 0.12);
+      --accent: #f472b6;
+      --grid-line: rgba(34, 211, 238, 0.06);
+      --glow-a: rgba(34, 211, 238, 0.12);
+      --glow-b: rgba(244, 114, 182, 0.08);
+      --code-bg: #0a1020;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "General Sans", Inter, "PingFang HK", "Noto Sans HK", "Microsoft JhengHei", system-ui, sans-serif;
+      line-height: 1.7;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+        radial-gradient(circle at 88% 0%, var(--glow-a), transparent 42%),
+        radial-gradient(circle at 0% 100%, var(--glow-b), transparent 40%);
+      background-size: 32px 32px, 32px 32px, auto, auto;
+      background-attachment: fixed;
+    }
+
+    .bar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem max(1rem, calc((100% - 860px) / 2));
+      background: color-mix(in srgb, var(--bg) 84%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+    }
+
+    .bar a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .theme-toggle {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--border);
+      border-radius: 0.4rem;
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      cursor: pointer;
+    }
+
+    main {
+      position: relative;
+      width: min(860px, calc(100% - 2rem));
+      margin: 1.5rem auto 3rem;
+      padding: clamp(1rem, 4vw, 2rem);
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      border: 1px solid var(--border);
+      border-radius: 0.55rem;
+    }
+
+    main::before,
+    main::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: var(--primary);
+      border-style: solid;
+    }
+
+    main::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; border-top-left-radius: 0.55rem; }
+    main::after { right: -1px; bottom: -1px; border-width: 0 2px 2px 0; border-bottom-right-radius: 0.55rem; }
+
+    h1, h2, h3 { line-height: 1.25; }
+    h1 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.3rem); margin-top: 0.5rem; }
+    h2 {
+      margin-top: 2.2rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--divider);
+      font-size: 1.3rem;
+    }
+    h2::before {
+      content: "› ";
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    a { color: var(--primary); }
+
+    blockquote {
+      margin: 1rem 0;
+      padding: 0.6rem 1rem;
+      border-left: 3px solid var(--primary);
+      background: var(--primary-highlight);
+      border-radius: 0 0.4rem 0.4rem 0;
+    }
+
+    code {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      padding: 0.05rem 0.3rem;
+      background: var(--code-bg);
+      border-radius: 0.25rem;
+    }
+
+    pre {
+      overflow-x: auto;
+      padding: 0.9rem 1rem;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 0.4rem;
+    }
+
+    pre code { padding: 0; background: none; }
+
+    table {
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+      border-collapse: collapse;
+      margin: 1rem 0;
+    }
+
+    th, td {
+      padding: 0.5rem 0.7rem;
+      border: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th { background: var(--surface-2); }
+
+    img { max-width: 100%; height: auto; }
+
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <a href="{{ '/' | relative_url }}">← {% if zh %}AI 提示詞產生器{% else %}AI Prompt Generator{% endif %}</a>
+    <button class="theme-toggle" type="button" id="themeToggle" aria-pressed="false"
+      data-label-dark="{% if zh %}轉為淺色主題{% else %}Switch to light theme{% endif %}"
+      data-label-light="{% if zh %}轉為深色主題{% else %}Switch to dark theme{% endif %}">◐</button>
+  </header>
+  <main id="content">
+    {{ content }}
+  </main>
+  <script>
+    (function () {
+      var KEY = "ui.theme";
+      var root = document.documentElement;
+      var button = document.getElementById("themeToggle");
+      function render() {
+        var dark = root.getAttribute("data-theme") === "dark";
+        button.setAttribute("aria-pressed", String(dark));
+        button.setAttribute("aria-label", dark ? button.dataset.labelDark : button.dataset.labelLight);
+      }
+      function apply(theme, persist) {
+        if (theme !== "dark" && theme !== "light") return;
+        root.setAttribute("data-theme", theme);
+        render();
+        if (!persist) return;
+        try { localStorage.setItem(KEY, theme); } catch (error) { /* optional */ }
+      }
+      button.addEventListener("click", function () {
+        apply(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true);
+      });
+      window.addEventListener("storage", function (event) {
+        if (event.key === KEY) apply(event.newValue, false);
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
